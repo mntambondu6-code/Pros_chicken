@@ -1,68 +1,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Pro's Flame Grilled Chicken | Ntuzuma</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}body{background:#f4f4f5;color:#18181b;padding-bottom:90px}
-header{background:linear-gradient(135deg,#9e190e,#d92b1c);color:#fff;padding:18px 16px;border-radius:0 0 20px 20px}
-.wrap{max-width:600px;margin:0 auto;padding:14px}.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.bar a{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:9px 4px;text-align:center;text-decoration:none;color:#18181b;font-size:12px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e4e4e7;display:flex;flex-direction:column}
-.pic{height:105px;position:relative;background:#27272a}.pic img{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;top:6px;left:6px;background:#d92b1c;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px}
-.info{padding:9px;flex:1;display:flex;flex-direction:column;justify-content:space-between}.title{font-size:13px;font-weight:700;margin-bottom:6px}
-.foot{display:flex;justify-content:space-between;align-items:center}.price{font-size:14px;font-weight:800;color:#d92b1c}
-.qty{display:flex;align-items:center;gap:5px;background:#f4f4f5;padding:3px;border-radius:8px}
-.qty button{width:28px;height:28px;border:none;border-radius:6px;background:#fff;font-weight:800;font-size:16px}.qty button.p{background:#d92b1c;color:#fff}
-.box{background:#fff;border-radius:15px;padding:14px;margin-top:16px;border:1px solid #e4e4e7}
-label{display:block;font-size:12px;font-weight:700;margin:9px 0 4px}select,input{width:100%;padding:10px;border:1px solid #d4d4d8;border-radius:9px;font-size:13px;background:#fafafa}
-.sum{background:#fef2f2;border:1px dashed #fca5a5;border-radius:9px;padding:10px;margin:11px 0;font-size:12.5px;line-height:1.45}
-.wa{width:100%;background:#16a34a;color:#fff;border:none;border-radius:11px;padding:14px;font-size:15px;font-weight:800}
-.loc{background:#fff;border-radius:11px;padding:11px;margin-top:9px;border-left:4px solid #f59e0b;font-size:12px}
-.dock{position:fixed;bottom:0;left:0;right:0;background:#18181b;color:#fff;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;z-index:99}
-.dock button{background:#d92b1c;color:#fff;border:none;padding:10px 15px;border-radius:9px;font-weight:800}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro's Flame Grilled Chicken</title>
+  <style>
+    :root {
+      --red: #c81e1e;
+      --red-dark: #991b1b;
+      --green: #16a34a;
+      --bg: #f5f5f5;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 110px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      padding: 20px 16px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.15; }
+    header p { margin: 0; font-size: 13px; opacity: 0.95; }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 16px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .section-title { padding: 14px 16px 6px; margin: 0; font-size: 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 8px 16px 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img-wrap {
+      position: relative;
+      height: 130px;
+      background: #1f2937;
+      overflow: hidden;
+    }
+    .card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-size: 14px; font-weight: 700; line-height: 1.25; }
+    .card-price { color: var(--red); font-weight: 800; font-size: 15px; }
+    .qty-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      background: var(--red);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-btn.minus { background: #e5e7eb; color: var(--text); }
+    .checkout {
+      margin: 0 16px 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .checkout h2 { margin: 0 0 12px; font-size: 18px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 4px; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .preview {
+      margin-top: 14px;
+      background: #fff1f2;
+      border: 1px dashed #fda4af;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+    .wa-btn {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .sticky-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      background: var(--red);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .sticky-bar a {
+      background: #fff;
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
-<header><h1>🔥 PRO'S FLAME GRILLED CHICKEN</h1><p style="font-size:12px;margin-top:4px">Home of Flame Grilled Chicken • Ntuzuma, Durban • 08:00–21:00</p></header>
-<div class="wrap">
-<div class="bar"><a href="tel:0632764135">📞 063 276 4135</a><a href="#order">💬 Order Now</a><a href="#shops">📍 3 Branches</a></div>
-<h3 style="margin-bottom:10px">Flame-Grilled Menu <small style="color:#71717a;font-weight:400">(Tap + to add)</small></h3>
-<div class="grid" id="grid"></div>
-<div class="box" id="order">
-<h3>🛒 WhatsApp Order (<span id="cnt">0</span> items)</h3>
-<label>1. Select Ntuzuma Branch *</label>
-<select id="br" onchange="upd()"><option value="27780194464|Ntuzuma A (10 Mpisi Rd)">Ntuzuma A — 10 Mpisi Rd (Near Thobile Primary)</option><option value="27780194464|Khangela St (191 Khangela)">Khangela Branch — 191 Khangela St (Near Phikiswayo)</option><option value="27632764135|Bobo Road (75 Bobo Rd)">Bobo Road Branch — 75 Bobo Rd, Ntuzuma</option></select>
-<label>2. Pickup or Delivery *</label>
-<select id="md" onchange="upd()"><option value="Store Collection">Store Collection (Skip the Queue)</option><option value="Local Ntuzuma Delivery">Local Ntuzuma Delivery</option></select>
-<label>3. Your Name *</label><input id="cn" placeholder="e.g. Sipho Mkhize" oninput="upd()">
-<label>4. Flavour / Delivery Notes</label><input id="nt" placeholder="e.g. Hot spice, or Ntuzuma C address" oninput="upd()">
-<div class="sum" id="sum">Tap + on any meal above to build your WhatsApp order.</div>
-<button type="button" class="wa" onclick="wa()">💬 Send Order via WhatsApp</button>
-</div>
-<div id="shops"><div class="loc"><b>1. Ntuzuma A:</b> 10 Mpisi Rd (Next to Thobile Primary) • <a href="tel:0632764135">063 276 4135</a></div><div class="loc"><b>2. Khangela St:</b> 191 Khangela St (Near Phikiswayo) • <a href="tel:0780194464">078 019 4464</a></div><div class="loc"><b>3. Bobo Rd:</b> 75 Bobo Rd, Ntuzuma • <a href="tel:0632764135">063 276 4135</a></div></div>
-</div>
-<div class="dock"><div><small id="dcnt" style="color:#a1a1aa">0 items</small><br><b id="dtot" style="color:#f59e0b;font-size:17px">R0.00</b></div><button type="button" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Checkout ↓</button></div>
-<script>
-const M=[
-["Full Chicken + Large Chips",169,"FAMILY FAV","linear-gradient(135deg,#991b1b,#ea580c)","🍗🍟"],
-["Full Flame-Grilled Chicken",156,"POPULAR","linear-gradient(135deg,#b45309,#f59e0b)","🍗"],
-["Half Chicken + Chips",91,"BEST VALUE","linear-gradient(135deg,#c2410c,#fb923c)","🍖🍟"],
-["Half Chicken Only",78,"","linear-gradient(135deg,#9a3412,#ea580c)","🍖"],
-["1/4 Flame-Grilled Chicken",39,"QUICK BITE","linear-gradient(135deg,#d97706,#fbbf24)","🍗"],
-["Flame-Grilled Wings (6 Pc)",45,"SPICY","linear-gradient(135deg,#b91c1c,#f97316)","🔥🍗"],
-["Large Fried Chips",26,"","linear-gradient(135deg,#ca8a04,#facc15)","🍟"],
-["Small Fried Chips",19.5,"","linear-gradient(135deg,#eab308,#fde047)","🍟"],
-["Fresh Buns (2) or Rice",15,"SIDE","linear-gradient(135deg,#d97706,#fdba74)","🥖🍚"],
-["Ice-Cold Coke (2L)",28,"DRINK","linear-gradient(135deg,#27272a,#52525b)","🥤"]
-];
-const Q=M.map(()=>0);
-document.getElementById("grid").innerHTML=M.map((m,i)=>`<div class="card"><div class="pic" style="background:${m[3]};display:flex;align-items:center;justify-content:center;font-size:46px">${m[2]?`<span class="tag">${m[2]}</span>`:""}${m[4]}</div><div class="info"><div class="title">${m[0]}</div><div class="foot"><span class="price">R${m[1].toFixed(2)}</span><div class="qty"><button type="button" onclick="add(${i},-1)">−</button><span id="q${i}">0</span><button type="button" class="p" onclick="add(${i},1)">+</button></div></div></div></div>`).join("");
+  <header>
+    <h1>PRO'S FLAME GRILLED CHICKEN</h1>
+    <p>Home of Flame Grilled Chicken &bull; Ntuzuma, Durban &bull; 08:00-21:00</p>
+  </header>
 
-function add(i,d){Q[i]=Math.max(0,Q[i]+d);document.getElementById("q"+i).textContent=Q[i];upd()}
-function upd(){let t=0,n=0,l=[];M.forEach((m,i)=>{if(Q[i]){t+=Q[i]*m[1];n+=Q[i];l.push(`• ${Q[i]}x ${m[0]} — R${(Q[i]*m[1]).toFixed(2)}`)}});document.getElementById("cnt").textContent=n;document.getElementById("dcnt").textContent=n+" items";document.getElementById("dtot").textContent="R"+t.toFixed(2);const s=document.getElementById("sum");if(!n){s.innerHTML="Tap + on any meal above to build your WhatsApp order.";return}const b=document.getElementById("br").value.split("|")[1],md=document.getElementById("md").value,u=document.getElementById("cn").value||"Customer",o=document.getElementById("nt").value;s.innerHTML=`<b>🔥 PRO'S CHICKEN ORDER</b><br><b>Branch:</b> ${b}<br><b>Type:</b> ${md}<br><b>Name:</b> ${u}<br>${l.join("<br>")}<br>${o?`<b>Notes:</b> ${o}<br>`:""}<b style="color:#d92b1c">TOTAL: R${t.toFixed(2)}</b>`}
-function wa(){let t=0,n=0,l=[];M.forEach((m,i)=>{if(Q[i]){t+=Q[i]*m[1];n+=Q[i];l.push(`• ${Q[i]}x ${m[0]} — R${(Q[i]*m[1]).toFixed(2)}`)}});if(!n){alert("Tap + on a meal first!");return}const p=document.getElementById("br").value.split("|"),md=document.getElementById("md").value,u=document.getElementById("cn").value||"Customer",o=document.getElementById("nt").value;const txt=`🔥 *NEW ORDER — PRO'S CHICKEN*\n📍 *Branch:* ${p[1]}\n🛍️ *Type:* ${md}\n👤 *Name:* ${u}\n\n*ITEMS:*\n${l.join("\n")}\n\n💰 *TOTAL: R${t.toFixed(2)}*${o?`\n📝 *Notes:* ${o}`:""}`;window.location.href="https://wa.me"+p[0]+"?text="+encodeURIComponent(txt)}
-</script>
+  <div class="actions">
+    <a class="pill" href="tel:0632764135">063 276 4135</a>
+    <a class="pill" href="#checkout">Order Now</a>
+    <a class="pill" href="#checkout">3 Branches</a>
+  </div>
+
+  <h2 class="section-title">Flame-Grilled Menu</h2>
+  <div id="grid" class="grid"></div>
+
+  <section id="checkout" class="checkout">
+    <h2>WhatsApp Order (<span id="count-label">0 items</span>)</h2>
+
+    <label for="branch">1. Select Ntuzuma Branch *</label>
+    <select id="branch" onchange="upd()">
+      <option value="Ntuzuma A (10 Mpisi Rd)">Ntuzuma A - 10 Mpisi Rd</option>
+      <option value="Ntuzuma B">Ntuzuma B</option>
+      <option value="Ntuzuma C">Ntuzuma C</option>
+    </select>
+
+    <label for="order-type">2. Pickup or Delivery *</label>
+    <select id="order-type" onchange="upd()">
+      <option value="Store Collection (Skip the Queue)">Store Collection (Skip the Queue)</option>
+      <option value="Delivery">Delivery</option>
+    </select>
+
+    <label for="nm">3. Your Name *</label>
+    <input id="nm" type="text" placeholder="e.g. Sipho Mkhize" oninput="upd()" />
+
+    <label for="nt">4. Flavour / Delivery Notes</label>
+    <input id="nt" type="text" placeholder="e.g. Hot spice, or Ntuzuma C address" oninput="upd()" />
+
+    <div id="preview" class="preview"></div>
+    <a id="wa-link" class="wa-btn" href="https://wa.me/27632764135" target="_blank" rel="noopener">
+      Send Order via WhatsApp
+    </a>
+  </section>
+
+  <div class="sticky-bar">
+    <div>
+      <div id="bar-items" style="font-size:12px;opacity:0.95;">0 items</div>
+      <div id="bar-total" style="font-size:18px;font-weight:800;">R0.00</div>
+    </div>
+    <a href="#checkout">Checkout &darr;</a>
+  </div>
+
+  <script>
+    const PHONE = "27632764135";
+    const M = [
+      ["Full Chicken + Large Chips", 169, "FAMILY FAV", "images/full-chicken-chips.jpg"],
+      ["Full Flame-Grilled Chicken", 156, "POPULAR", "images/full-chicken.jpg"],
+      ["Large Fried Chips", 26, "", "images/large-chips.jpg"],
+      ["Small Fried Chips", 19.5, "", "images/small-chips.jpg"],
+      ["Fresh Buns (2) or Rice", 15, "SIDE", "images/buns-rice.jpg"],
+      ["Ice-Cold Coke (2L)", 28, "DRINK", "images/coke-2l.jpg"]
+    ];
+    const Q = M.map(() => 0);
+
+    document.getElementById("grid").innerHTML = M.map(([name, price, badge, img], i) => `
+      <div class="card">
+        <div class="card-img-wrap">
+          ${badge ? `<span class="badge">${badge}</span>` : ""}
+          <img class="card-img" src="${img}" alt="${name}" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="card-title">${name}</div>
+          <div class="card-price">R${Number(price).toFixed(2)}</div>
+          <div class="qty-row">
+            <button class="qty-btn minus" type="button" onclick="add(${i}, -1)">-</button>
+            <span id="q${i}">0</span>
+            <button class="qty-btn" type="button" onclick="add(${i}, 1)">+</button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    function add(i, d) {
+      Q[i] = Math.max(0, Q[i] + d);
+      document.getElementById(`q${i}`).textContent = Q[i];
+      upd();
+    }
+
+    function upd() {
+      let total = 0;
+      let count = 0;
+      const lines = [];
+
+      M.forEach(([name, price], i) => {
+        if (Q[i] > 0) {
+          const lineTotal = Q[i] * price;
+          total += lineTotal;
+          count += Q[i];
+          lines.push(`- ${Q[i]}x ${name} - R${lineTotal.toFixed(2)}`);
+        }
+      });
+
+      const branch = document.getElementById("branch").value;
+      const orderType = document.getElementById("order-type").value;
+      const nameVal = document.getElementById("nm").value.trim();
+      const notesVal = document.getElementById("nt").value.trim();
+
+      const msg = [
+        "PRO'S CHICKEN ORDER",
+        `Branch: ${branch}`,
+        `Type: ${orderType}`,
+        `Name: ${nameVal || "(enter your name)"}`,
+        notesVal ? `Notes: ${notesVal}` : "",
+        lines.length ? lines.join("\n") : "- No items selected yet",
+        `TOTAL: R${total.toFixed(2)}`
+      ].filter(Boolean).join("\n");
+
+      document.getElementById("count-label").textContent = `${count} ${count === 1 ? "item" : "items"}`;
+      document.getElementById("bar-items").textContent = `${count} ${count === 1 ? "item" : "items"}`;
+      document.getElementById("bar-total").textContent = `R${total.toFixed(2)}`;
+      document.getElementById("preview").textContent = msg;
+
+      const waLink = document.getElementById("wa-link");
+      waLink.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+      waLink.onclick = (e) => {
+        if (count === 0) {
+          e.preventDefault();
+          alert("Please add at least one item first.");
+          return;
+        }
+        if (!nameVal) {
+          e.preventDefault();
+          alert("Please enter your name before sending the order.");
+          document.getElementById("nm").focus();
+          return;
+        }
+        if (orderType === "Delivery" && !notesVal) {
+          e.preventDefault();
+          alert("Please enter your delivery address in the notes box.");
+          document.getElementById("nt").focus();
+        }
+      };
+    }
+
+    upd();
+  </script>
 </body>
 </html>
