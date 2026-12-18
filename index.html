@@ -12,7 +12,6 @@
       --bg: #f5f5f5;
       --card: #ffffff;
       --text: #111827;
-      --muted: #6b7280;
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; }
@@ -178,7 +177,7 @@
   </header>
 
   <div class="actions">
-    <a class="pill" href="tel:0632764135">063 276 4135</a>
+    <a class="pill" href="tel:+27780194464">078 019 4464</a>
     <a class="pill" href="#checkout">Order Now</a>
     <a class="pill" href="#checkout">3 Branches</a>
   </div>
@@ -209,7 +208,7 @@
     <input id="nt" type="text" placeholder="e.g. Hot spice, or Ntuzuma C address" oninput="upd()" />
 
     <div id="preview" class="preview"></div>
-    <a id="wa-link" class="wa-btn" href="https://wa.me/27632764135" target="_blank" rel="noopener">
+    <a id="wa-link" class="wa-btn" href="https://wa.me/27780194464" target="_blank" rel="noopener">
       Send Order via WhatsApp
     </a>
   </section>
@@ -223,14 +222,20 @@
   </div>
 
   <script>
-    const PHONE = "27632764135";
+    const PHONE = "27780194464";
     const M = [
-      ["Full Chicken + Large Chips", 169, "FAMILY FAV", "images/full-chicken-chips.jpg"],
-      ["Full Flame-Grilled Chicken", 156, "POPULAR", "images/full-chicken.jpg"],
-      ["Large Fried Chips", 26, "", "images/large-chips.jpg"],
-      ["Small Fried Chips", 19.5, "", "images/small-chips.jpg"],
-      ["Fresh Buns (2) or Rice", 15, "SIDE", "images/buns-rice.jpg"],
-      ["Ice-Cold Coke (2L)", 28, "DRINK", "images/coke-2l.jpg"]
+      ["Full Chicken With Side", 130, "COMBO", "images/half-chicken.jpg"],
+      ["Half Chicken With Side", 70, "COMBO", "images/half-chicken.jpg"],
+      ["Full Chicken", 120, "POPULAR", "images/half-chicken.jpg"],
+      ["Half Chicken", 60, "POPULAR", "images/half-chicken.jpg"],
+      ["1/4 Chicken", 30, "", "images/half-chicken.jpg"],
+      ["Flame-Grilled Wings", 0, "NEW", "images/wings.jpg"],
+      ["Small Fried Chips", 15, "", "images/chips-sides.jpg"],
+      ["Large Fried Chips", 20, "POPULAR", "images/chips-sides.jpg"],
+      ["Pap & Chakalaka", 20, "SIDE", "images/chips-sides.jpg"],
+      ["Rice & Shatini", 20, "SIDE", "images/chips-sides.jpg"],
+      ["Pap", 10, "SIDE", "images/chips-sides.jpg"],
+      ["Rice", 10, "SIDE", "images/chips-sides.jpg"]
     ];
     const Q = M.map(() => 0);
 
@@ -242,7 +247,7 @@
         </div>
         <div class="card-body">
           <div class="card-title">${name}</div>
-          <div class="card-price">R${Number(price).toFixed(2)}</div>
+          <div class="card-price">${price > 0 ? `R${Number(price).toFixed(2)}` : "Ask / Price TBC"}</div>
           <div class="qty-row">
             <button class="qty-btn minus" type="button" onclick="add(${i}, -1)">-</button>
             <span id="q${i}">0</span>
@@ -268,7 +273,7 @@
           const lineTotal = Q[i] * price;
           total += lineTotal;
           count += Q[i];
-          lines.push(`- ${Q[i]}x ${name} - R${lineTotal.toFixed(2)}`);
+          lines.push(`- ${Q[i]}x ${name} - ${price > 0 ? `R${lineTotal.toFixed(2)}` : "Price TBC"}`);
         }
       });
 
