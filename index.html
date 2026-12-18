@@ -24,7 +24,7 @@ h2{font-size:16px;margin:14px 0 10px;display:flex;justify-content:space-between;
 h2 small{font-size:11.5px;color:#71717a;font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
 .card{background:#fff;border-radius:15px;overflow:hidden;border:1px solid #e4e4e7;display:flex;flex-direction:column}
-.pic{height:95px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative}
+.pic{height:90px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
 .tag{position:absolute;top:7px;left:7px;background:#d92b1c;color:#fff;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px}
 .info{padding:10px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .title{font-size:13px;font-weight:700;margin-bottom:3px}
@@ -52,12 +52,10 @@ footer{text-align:center;font-size:11px;color:#71717a;margin-top:18px}
 </style>
 </head>
 <body>
-
 <div class="top">
   <span>📲 Save <b>Pro's Chicken</b> on your phone!</span>
   <button onclick="alert('Tap Chrome 3 dots (⋮) → Add to Home screen')">Install App</button>
 </div>
-
 <header>
   <div class="brand">
     <div class="logo">🔥</div>
@@ -68,91 +66,23 @@ footer{text-align:center;font-size:11px;color:#71717a;margin-top:18px}
   </div>
   <div class="pill">🟢 Open Daily: 08:00 AM – 09:00 PM • Pickup & Delivery</div>
 </header>
-
 <div class="wrap">
   <div class="bar">
     <a href="tel:0632764135"><span>📞</span>063 276 4135</a>
     <a href="#order"><span>💬</span>Order Now</a>
     <a href="#shops"><span>📍</span>3 Branches</a>
   </div>
-
   <h2><span>Flame-Grilled Menu</span><small>Tap + to add</small></h2>
-  <div class="grid" id="grid"></div>
-
+  <div class="grid">
+    <div class="card"><div class="pic" style="background:#fee2e2"><span class="tag">FAMILY FAV</span>🍗🍟</div><div class="info"><div><div class="title">Full Chicken + Large Chips</div><div class="desc">Whole flame-grilled chicken + large golden chips.</div></div><div class="foot"><span class="price">R169.00</span><div class="qty"><button onclick="add('Full Chicken + Large Chips',169,-1,'q1')">−</button><span id="q1">0</span><button class="plus" onclick="add('Full Chicken + Large Chips',169,1,'q1')">+</button></div></div></div></div>
+    <div class="card"><div class="pic" style="background:#ffedd5"><span class="tag">POPULAR</span>🍗</div><div class="info"><div><div class="title">Full Chicken Only</div><div class="desc">Whole chicken grilled over open flames (Mild/Lemon/Hot).</div></div><div class="foot"><span class="price">R156.00</span><div class="qty"><button onclick="add('Full Chicken Only',156,-1,'q2')">−</button><span id="q2">0</span><button class="plus" onclick="add('Full Chicken Only',156,1,'q2')">+</button></div></div></div></div>
+    <div class="card"><div class="pic" style="background:#fef3c7"><span class="tag">BEST VALUE</span>🍖🍟</div><div class="info"><div><div class="title">Half Chicken + Chips</div><div class="desc">1/2 flame-grilled chicken + crispy fried chips.</div></div><div class="foot"><span class="price">R91.00</span><div class="qty"><button onclick="add('Half Chicken + Chips',91,-1,'q3')">−</button><span id="q3">0</span><button class="plus" onclick="add('Half Chicken + Chips',91,1,'q3')">+</button></div></div></div></div>
+    <div class="card"><div class="pic" style="background:#fee2e2">🍖</div><div class="info"><div><div class="title">Half Chicken Only</div><div class="desc">1/2 chicken basted in Ntuzuma spice blend.</div></div><div class="foot"><span class="price">R78.00</span><div class="qty"><button onclick="add('Half Chicken Only',78,-1,'q4')">−</button><span id="q4">0</span><button class="plus" onclick="add('Half Chicken Only',78,1,'q4')">+</button></div></div></div></div>
+    <div class="card"><div class="pic" style="background:#fef9c3"><span class="tag">QUICK BITE</span>🍗</div><div class="info"><div><div class="title">1/4 Flame-Grilled Chicken</div><div class="desc">Quarter piece grilled fresh to order.</div></div><div class="foot"><span class="price">R39.00</span><div class="qty"><button onclick="add('1/4 Flame-Grilled Chicken',39,-1,'q5')">−</button><span id="q5">0</span><button class="plus" onclick="add('1/4 Flame-Grilled Chicken',39,1,'q5')">+</button></div></div></div></div>
+    <div class="card"><div class="pic" style="background:#fecaca"><span class="tag">SPICY</span>🔥🍗</div><div class="info"><div><div class="title">Flame-Grilled Wings (6 Pc)</div><div class="desc">6 smoky wings in BBQ or peri-peri sauce.</div></div><div class="foot"><span class="price">R45.00</span><div class="qty"><button onclick="add('Flame-Grilled Wings (6 Pc)',45,-1,'q6')">−</button><span id="q6">0</span><button class="plus" onclick="add('Flame-Grilled Wings (6 Pc)',45,1,'q6')">+</button></div></div></div></div>
+    <div class="card"><div class="pic" style="background:#fef08a">🍟</div><div class="info"><div><div class="title">Large Fried Chips</div><div class="desc">Hot crispy slap chips with spiced salt.</div></div><div class="foot"><span class="price">R26.00</span><div class="qty"><button onclick="add('Large Fried Chips',26,-1,'q7')">−</button><span id="q7">0</span><button class="plus" onclick="add('Large Fried Chips',26,1,'q7')">+</button></div></div></div></div>
+    <div class="card"><div class="pic" style="background:#fef9c3">🍟</div><div class="info"><div><div class="title">Small Fried Chips</div><div class="desc">Crispy golden chips side portion.</div></div><div class="foot"><span class="price">R19.50</span><div class="qty"><button onclick="add('Small Fried Chips',19.5,-1,'q8')">−</button><span id="q8">0</span><button class="plus" onclick="add('Small Fried Chips',19.5,1,'q8')">+</button></div></div></div></div>
+    <div class="card"><div class="pic" style="background:#fed7aa"><span class="tag">SIDE</span>🥖🍚</div><div class="info"><div><div class="title">Fresh Buns (2) or Rice</div><div class="desc">Soft fresh rolls or savoury spicy rice.</div></div><div class="foot"><span class="price">R15.00</span><div class="qty"><button onclick="add('Fresh Buns (2) or Rice',15,-1,'q9')">−</button><span id="q9">0</span><button class="plus" onclick="add('Fresh Buns (2) or Rice',15,1,'q9')">+</button></div></div></div></div>
+    <div class="card"><div class="pic" style="background:#e4e4e7"><span class="tag">DRINK</span>🥤</div><div class="info"><div><div class="title">Ice-Cold Coke (2L)</div><div class="desc">Chilled 2 Litre Coca-Cola bottle.</div></div><div class="foot"><span class="price">R28.00</span><div class="qty"><button onclick="add('Ice-Cold Coke (2L)',28,-1,'q10')">−</button><span id="q10">0</span><button class="plus" onclick="add('Ice-Cold Coke (2L)',28,1,'q10')">+</button></div></div></div></div>
+  </div>
   <div class="box" id="order">
-    <h2 style="margin-top:0"><span>🛒 WhatsApp Order</span><small id="cnt">0 items</small></h2>
-    <label>1. Select Ntuzuma Branch *</label>
-    <select id="branch" onchange="draw()">
-      <option value="27780194464|Ntuzuma A (10 Mpisi Rd)">Ntuzuma A — 10 Mpisi Rd (Near Thobile Primary)</option>
-      <option value="27780194464|Khangela St (191 Khangela)">Khangela Branch — 191 Khangela St (Near Phikiswayo)</option>
-      <option value="27632764135|Bobo Road (75 Bobo Rd)">Bobo Road Branch — 75 Bobo Rd, Ntuzuma</option>
-    </select>
-    <label>2. Pickup or Delivery *</label>
-    <select id="mode" onchange="draw()">
-      <option value="Store Collection">Store Collection (Skip the Queue)</option>
-      <option value="Local Ntuzuma Delivery">Local Ntuzuma Delivery</option>
-    </select>
-    <label>3. Your Name *</label>
-    <input id="cname" placeholder="e.g. Sipho Mkhize" oninput="draw()">
-    <label>4. Flavour / Delivery Notes</label>
-    <input id="notes" placeholder="e.g. Hot spice, or Ntuzuma C address" oninput="draw()">
-    <div class="sum" id="sum">Tap + on any meal above to build your WhatsApp order.</div>
-    <button class="wa" onclick="goWA()">💬 Send Order via WhatsApp</button>
-  </div>
-
-  <h2 id="shops"><span>📍 Ntuzuma Branches</span><small>KZN</small></h2>
-  <div class="loc">
-    <h4>1. Ntuzuma A (Richmond Farm)</h4>
-    <p>10 Mpisi Rd, Ntuzuma A (Next to Thobile Primary)</p>
-    <a href="tel:0632764135">📞 063 276 4135</a>
-    <a href="https://google.com" target="_blank">🗺️ Map</a>
-  </div>
-  <div class="loc">
-    <h4>2. Khangela Street Branch</h4>
-    <p>191 Khangela St, Ntuzuma (Near Phikiswayo Primary)</p>
-    <a href="tel:0780194464">📞 078 019 4464</a>
-    <a href="https://google.com" target="_blank">🗺️ Map</a>
-  </div>
-  <div class="loc">
-    <h4>3. Bobo Road Branch</h4>
-    <p>75 Bobo Rd, Ntuzuma, Durban</p>
-    <a href="tel:0632764135">📞 063 276 4135</a>
-    <a href="https://google.com" target="_blank">🗺️ Map</a>
-  </div>
-
-  <footer>Pro's Flame Grilled Chicken • @pros.flame.grilled • Demo by The App Spec</footer>
-</div>
-
-<div class="dock">
-  <div><small id="dcnt">0 items</small><strong id="dtot">R0.00</strong></div>
-  <button onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Checkout ↓</button>
-</div>
-
-<script>
-const M=[
-  {id:"f1",n:"Full Chicken + Large Chips",d:"Whole flame-grilled chicken + large chips.",p:169,t:"FAMILY FAV",c:"#fee2e2",i:"🍗🍟"},
-  {id:"f2",n:"Full Chicken Only",d:"Whole flame-grilled chicken (Mild/Lemon/Hot).",p:156,t:"POPULAR",c:"#ffedd5",i:"🍗"},
-  {id:"h1",n:"Half Chicken + Chips",d:"1/2 flame-grilled chicken + crispy chips.",p:91,t:"BEST VALUE",c:"#fef3c7",i:"🍖🍟"},
-  {id:"h2",n:"Half Chicken Only",d:"1/2 chicken basted in signature spice.",p:78,t:"",c:"#fee2e2",i:"🍖"},
-  {id:"q1",n:"1/4 Flame-Grilled Chicken",d:"Quarter piece grilled fresh to order.",p:39,t:"QUICK BITE",c:"#fef9c3",i:"🍗"},
-  {id:"w1",n:"Flame-Grilled Wings (6 Pc)",d:"6 smoky wings in BBQ or peri-peri sauce.",p:45,t:"SPICY",c:"#fecaca",i:"🔥🍗"},
-  {id:"c1",n:"Large Fried Chips",d:"Hot crispy slap chips with spiced salt.",p:26,t:"",c:"#fef08a",i:"🍟"},
-  {id:"c2",n:"Small Fried Chips",d:"Crispy golden chips side portion.",p:19.5,t:"",c:"#fef9c3",i:"🍟"},
-  {id:"b1",n:"Fresh Buns (2) or Rice",d:"Soft fresh rolls or savoury spicy rice.",p:15,t:"SIDE",c:"#fed7aa",i:"🥖🍚"},
-  {id:"d1",n:"Ice-Cold Coke (2L)",d:"Chilled 2 Litre Coca-Cola bottle.",p:28,t:"DRINK",c:"#e4e4e7",i:"🥤"}
-];
-const C={};
-document.getElementById("grid").innerHTML=M.map(x=>`<div class="card"><div class="pic" style="background:${x.c}">${x.t?`<span class="tag">${x.t}</span>`:""}${x.i}</div><div class="info"><div><div class="title">${x.n}</div><div class="desc">${x.d}</div></div><div class="foot"><span class="price">R${x.p.toFixed(2)}</span><div class="qty"><button onclick="add('${x.id}',-1)">−</button><span id="q_${x.id}">0</span><button class="plus" onclick="add('${x.id}',1)">+</button></div></div></div></div>`).join("");
-function add(id,d){C[id]=Math.max(0,(C[id]||0)+d);document.getElementById("q_"+id).textContent=C[id];draw()}
-function get(){let t=0,n=0,l=[];M.forEach(x=>{let q=C[x.id]||0;if(q){t+=q*x.p;n+=q;l.push(`• ${q}x ${x.n} — R${(q*x.p).toFixed(2)}`)}});return{t,n,l}}
-function draw(){
-  const{t,n,l}=get();
-  document.getElementById("cnt").textContent=n+" items";
-  document.getElementById("dcnt").textContent=n+" items";
-  document.getElementById("dtot").textContent="R"+t.toFixed(2);
-  const s=document.getElementById("sum");
-  if(!n){s.innerHTML="Tap + on any meal above to build your WhatsApp order.";return}
-  const b=document.getElementById("branch").value.split("|")[1];
-  const m=document.getElementById("mode").value;
-  const u=document.getElementById("cname").value.trim()||"Customer";
-  const o=document.getElementById("notes").value.trim();
