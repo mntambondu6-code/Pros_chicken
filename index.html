@@ -149,3 +149,155 @@
     <div class="branch-card">
       <h4>2. Pro's Flame Grilled — Khangela Street</h4>
       <p>191 Khangela Street, Ntuzuma (Near Phikiswayo Primary School)</p>
+      <div class="branch-links">
+        <a href="tel:0780194464">📞 078 019 4464</a>
+        <a href="https://google.com" target="_blank">🗺️ Open Map</a>
+      </div>
+    </div>
+
+    <div class="branch-card">
+      <h4>3. Pro's Flame Grilled — Bobo Road</h4>
+      <p>75 Bobo Road, Ntuzuma, Durban</p>
+      <div class="branch-links">
+        <a href="tel:0632764135">📞 063 276 4135</a>
+        <a href="https://google.com" target="_blank">🗺️ Open Map</a>
+      </div>
+    </div>
+
+    <footer>
+      <strong>Pro's Flame Grilled Chicken</strong> • Ntuzuma, Durban<br/>
+      Social: @pros.flame.grilled (TikTok &amp; Instagram) • Email: orders@proschicken.co.za<br/>
+      App Demo Built by The App Spec
+    </footer>
+  </div>
+
+  <div class="sticky-cart">
+    <div class="cart-info">
+      <small id="stickyCount">0 items selected</small>
+      <strong id="stickyTotal">R0.00</strong>
+    </div>
+    <button class="cart-cta" onclick="document.getElementById('checkoutSection').scrollIntoView({behavior:'smooth'})">
+      Review Order ↓
+    </button>
+  </div>
+
+  <script>
+    const menuItems = [
+      { id: "full_side", name: "Full Chicken + Large Chips", desc: "Whole flame-grilled chicken + large golden chips.", price: 169.00, badge: "FAMILY FAV", bg: "#fee2e2", icon: "🍗🍟" },
+      { id: "full_only", name: "Full Flame-Grilled Chicken", desc: "Whole chicken grilled over open flames (Mild, Lemon & Herb, Hot).", price: 156.00, badge: "POPULAR", bg: "#ffedd5", icon: "🍗" },
+      { id: "half_side", name: "Half Chicken + Chips", desc: "1/2 flame-grilled chicken served with crispy fried chips.", price: 91.00, badge: "BEST VALUE", bg: "#fef3c7", icon: "🍖🍟" },
+      { id: "half_only", name: "Half Chicken Only", desc: "Flame-grilled 1/2 chicken basted in Ntuzuma spice blend.", price: 78.00, badge: "", bg: "#fee2e2", icon: "🍖" },
+      { id: "quarter", name: "1/4 Flame-Grilled Chicken", desc: "Quarter leg or breast piece grilled fresh to order.", price: 39.00, badge: "QUICK BITE", bg: "#fef9c3", icon: "🍗" },
+      { id: "wings", name: "Flame-Grilled Wings (6 Pc)", desc: "6 smoky, tender wings in sticky BBQ or peri-peri basting.", price: 45.00, badge: "SPICY", bg: "#fecaca", icon: "🔥🍗" },
+      { id: "chips_lg", name: "Large Fried Chips", desc: "Generous portion of hot, crispy slap chips with spiced salt.", price: 26.00, badge: "", bg: "#fef08a", icon: "🍟" },
+      { id: "chips_sm", name: "Small Fried Chips", desc: "Crispy golden chips — perfect side for a 1/4 chicken.", price: 19.50, badge: "", bg: "#fef9c3", icon: "🍟" },
+      { id: "buns_rice", name: "Fresh Buns (2) or Spicy Rice", desc: "Soft freshly baked rolls or seasoned savoury rice portion.", price: 15.00, badge: "SIDE", bg: "#fed7aa", icon: "🥖🍚" },
+      { id: "coke_2l", name: "Ice-Cold Coke (2 Litre)", desc: "Chilled 2L Coca-Cola to share with your chicken meal.", price: 28.00, badge: "DRINK", bg: "#e4e4e7", icon: "🥤" }
+    ];
+
+    const cart = {};
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = menuItems.map(item =>
+        '<div class="food-card">' +
+          '<div class="food-img" style="background:' + item.bg + ';">' +
+            (item.badge ? '<span class="badge-hot">' + item.badge + '</span>' : '') +
+            '<span>' + item.icon + '</span>' +
+          '</div>' +
+          '<div class="food-body">' +
+            '<div>' +
+              '<div class="food-name">' + item.name + '</div>' +
+              '<div class="food-desc">' + item.desc + '</div>' +
+            '</div>' +
+            '<div class="food-footer">' +
+              '<span class="price">R' + item.price.toFixed(2) + '</span>' +
+              '<div class="qty-box">' +
+                '<button class="qty-btn" onclick="changeQty(\'' + item.id + '\', -1)">−</button>' +
+                '<span class="qty-val" id="qty_' + item.id + '">0</span>' +
+                '<button class="qty-btn add" onclick="changeQty(\'' + item.id + '\', 1)">+</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = Math.max(0, (cart[id] || 0) + delta);
+      document.getElementById("qty_" + id).textContent = cart[id];
+      updateOrderPreview();
+    }
+
+    function getOrderData() {
+      let total = 0, count = 0;
+      const lines = [];
+      menuItems.forEach(item => {
+        const q = cart[item.id] || 0;
+        if (q > 0) {
+          const sub = q * item.price;
+          total += sub;
+          count += q;
+          lines.push("• " + q + "x " + item.name + " — R" + sub.toFixed(2));
+        }
+      });
+      return { total, count, lines };
+    }
+
+    function updateOrderPreview() {
+      const { total, count, lines } = getOrderData();
+      document.getElementById("stickyCount").textContent = count + " item" + (count === 1 ? "" : "s") + " selected";
+      document.getElementById("stickyTotal").textContent = "R" + total.toFixed(2);
+      document.getElementById("itemCountLabel").textContent = count + " item" + (count === 1 ? "" : "s");
+
+      const preview = document.getElementById("orderPreview");
+      if (count === 0) {
+        preview.innerHTML = "Select meals from the menu above to see your instant order summary.";
+        return;
+      }
+
+      const branchInfo = document.getElementById("branchSelect").value.split("|");
+      const service = document.getElementById("serviceType").value;
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const notes = document.getElementById("custNotes").value.trim();
+
+      preview.innerHTML =
+        "<strong>🔥 NEW ORDER — PRO'S CHICKEN</strong><br/>" +
+        "<strong>Branch:</strong> " + branchInfo[1] + "<br/>" +
+        "<strong>Type:</strong> " + service + "<br/>" +
+        "<strong>Customer:</strong> " + name + "<br/>" +
+        lines.join("<br/>") + "<br/>" +
+        (notes ? "<strong>Notes:</strong> " + notes + "<br/>" : "") +
+        "<strong style='color:#d92b1c; font-size:14px;'>TOTAL: R" + total.toFixed(2) + "</strong>";
+    }
+
+    function sendWhatsAppOrder() {
+      const { total, count, lines } = getOrderData();
+      if (count === 0) {
+        alert("Please tap + on at least one meal from the menu first!");
+        return;
+      }
+      const parts = document.getElementById("branchSelect").value.split("|");
+      const waNumber = parts[0];
+      const branchName = parts[1];
+      const service = document.getElementById("serviceType").value;
+      const name = document.getElementById("custName").value.trim() || "Walk-in / Online Customer";
+      const notes = document.getElementById("custNotes").value.trim();
+
+      const msg =
+        "🔥 *NEW ORDER — PRO'S CHICKEN*\n" +
+        "📍 *Branch:* " + branchName + "\n" +
+        "🛍️ *Order Type:* " + service + "\n" +
+        "👤 *Name:* " + name + "\n\n" +
+        "*ITEMS:*\n" +
+        lines.join("\n") + "\n\n" +
+        "💰 *TOTAL: R" + total.toFixed(2) + "*" +
+        (notes ? "\n📝 *Notes:* " + notes : "");
+
+      window.open("https://wa.me" + waNumber + "?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
