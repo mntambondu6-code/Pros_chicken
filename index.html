@@ -1,85 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#d92b1c">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Pro's Flame Grilled Chicken | Ntuzuma</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#f4f4f5;color:#18181b;padding-bottom:95px}
-.top{background:#18181b;color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.top button{background:#f59e0b;border:none;padding:5px 10px;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer}
-header{background:linear-gradient(135deg,#9e190e,#d92b1c);color:#fff;padding:18px 16px 22px;border-radius:0 0 22px 22px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;background:#f59e0b;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
-h1{font-size:18px;line-height:1.2}
-.sub{font-size:12px;opacity:.9;margin-top:2px}
-.pill{display:inline-block;background:rgba(0,0,0,.3);padding:4px 10px;border-radius:20px;font-size:11px;margin-top:10px}
-.wrap{max-width:600px;margin:0 auto;padding:14px}
-.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.bar a{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:9px 4px;text-align:center;text-decoration:none;color:#18181b;font-size:11.5px;font-weight:700}
-.bar span{display:block;font-size:17px;margin-bottom:2px}
-h2{font-size:16px;margin:14px 0 10px;display:flex;justify-content:space-between;align-items:center}
-h2 small{font-size:11.5px;color:#71717a;font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.card{background:#fff;border-radius:15px;overflow:hidden;border:1px solid #e4e4e7;display:flex;flex-direction:column;box-shadow:0 2px 6px rgba(0,0,0,.05)}
-.pic{height:115px;position:relative;background:#27272a;overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;top:7px;left:7px;background:#d92b1c;color:#fff;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:5px;z-index:2;box-shadow:0 2px 4px rgba(0,0,0,.3)}
-.info{padding:10px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.title{font-size:13px;font-weight:700;margin-bottom:3px}
-.desc{font-size:11px;color:#71717a;margin-bottom:8px;line-height:1.3}
-.foot{display:flex;justify-content:space-between;align-items:center}
-.price{font-size:14px;font-weight:800;color:#d92b1c}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}body{background:#f4f4f5;color:#18181b;padding-bottom:90px}
+header{background:linear-gradient(135deg,#9e190e,#d92b1c);color:#fff;padding:18px 16px;border-radius:0 0 20px 20px}
+.wrap{max-width:600px;margin:0 auto;padding:14px}.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.bar a{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:9px 4px;text-align:center;text-decoration:none;color:#18181b;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e4e4e7;display:flex;flex-direction:column}
+.pic{height:105px;position:relative;background:#27272a}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:6px;left:6px;background:#d92b1c;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px}
+.info{padding:9px;flex:1;display:flex;flex-direction:column;justify-content:space-between}.title{font-size:13px;font-weight:700;margin-bottom:6px}
+.foot{display:flex;justify-content:space-between;align-items:center}.price{font-size:14px;font-weight:800;color:#d92b1c}
 .qty{display:flex;align-items:center;gap:5px;background:#f4f4f5;padding:3px;border-radius:8px}
-.qty button{width:25px;height:25px;border:none;border-radius:6px;background:#fff;font-weight:800;font-size:15px;cursor:pointer}
-.qty button.plus{background:#d92b1c;color:#fff}
-.qty span{font-size:12.5px;font-weight:700;min-width:15px;text-align:center}
-.box{background:#fff;border-radius:16px;padding:15px;margin-top:16px;border:1px solid #e4e4e7}
-label{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}
-select,input{width:100%;padding:10px;border:1px solid #d4d4d8;border-radius:10px;font-size:13.5px;background:#fafafa}
-.sum{background:#fef2f2;border:1px dashed #fca5a5;border-radius:10px;padding:11px;margin:12px 0;font-size:12.5px;line-height:1.45}
-.wa{width:100%;background:#16a34a;color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer}
-.loc{background:#fff;border-radius:12px;padding:12px;margin-bottom:9px;border-left:4px solid #f59e0b}
-.loc h4{font-size:13.5px;margin-bottom:3px}
-.loc p{font-size:12px;color:#52525b;margin-bottom:6px}
-.loc a{color:#d92b1c;font-size:12px;font-weight:700;text-decoration:none;margin-right:14px}
+.qty button{width:28px;height:28px;border:none;border-radius:6px;background:#fff;font-weight:800;font-size:16px}.qty button.p{background:#d92b1c;color:#fff}
+.box{background:#fff;border-radius:15px;padding:14px;margin-top:16px;border:1px solid #e4e4e7}
+label{display:block;font-size:12px;font-weight:700;margin:9px 0 4px}select,input{width:100%;padding:10px;border:1px solid #d4d4d8;border-radius:9px;font-size:13px;background:#fafafa}
+.sum{background:#fef2f2;border:1px dashed #fca5a5;border-radius:9px;padding:10px;margin:11px 0;font-size:12.5px;line-height:1.45}
+.wa{width:100%;background:#16a34a;color:#fff;border:none;border-radius:11px;padding:14px;font-size:15px;font-weight:800}
+.loc{background:#fff;border-radius:11px;padding:11px;margin-top:9px;border-left:4px solid #f59e0b;font-size:12px}
 .dock{position:fixed;bottom:0;left:0;right:0;background:#18181b;color:#fff;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;z-index:99}
-.dock small{display:block;font-size:11px;color:#a1a1aa}
-.dock strong{font-size:17px;color:#f59e0b}
-.dock button{background:#d92b1c;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
-footer{text-align:center;font-size:11px;color:#71717a;margin-top:18px}
+.dock button{background:#d92b1c;color:#fff;border:none;padding:10px 15px;border-radius:9px;font-weight:800}
 </style>
 </head>
 <body>
-<div class="top">
-  <span>📲 Save <b>Pro's Chicken</b> on your phone!</span>
-  <button onclick="alert('Tap Chrome 3 dots (⋮) → Add to Home screen')">Install App</button>
-</div>
-<header>
-  <div class="brand">
-    <div class="logo">🔥</div>
-    <div>
-      <h1>PRO'S FLAME GRILLED CHICKEN</h1>
-      <div class="sub">Home of Flame Grilled Chicken • Ntuzuma, Durban</div>
-    </div>
-  </div>
-  <div class="pill">🟢 Open Daily: 08:00 AM – 09:00 PM • Pickup & Delivery</div>
-</header>
+<header><h1>🔥 PRO'S FLAME GRILLED CHICKEN</h1><p style="font-size:12px;margin-top:4px">Home of Flame Grilled Chicken • Ntuzuma, Durban • 08:00–21:00</p></header>
 <div class="wrap">
-  <div class="bar">
-    <a href="tel:0632764135"><span>📞</span>063 276 4135</a>
-    <a href="#order"><span>💬</span>Order Now</a>
-    <a href="#shops"><span>📍</span>3 Branches</a>
-  </div>
-  <h2><span>Flame-Grilled Menu</span><small>Tap + to add</small></h2>
-  <div class="grid">
-    <div class="card"><div class="pic"><span class="tag">FAMILY FAV</span><img src="https://unsplash.com" alt="Full Chicken + Chips"></div><div class="info"><div><div class="title">Full Chicken + Large Chips</div><div class="desc">Whole flame-grilled chicken + large golden chips.</div></div><div class="foot"><span class="price">R169.00</span><div class="qty"><button onclick="add('Full Chicken + Large Chips',169,-1,'q1')">−</button><span id="q1">0</span><button class="plus" onclick="add('Full Chicken + Large Chips',169,1,'q1')">+</button></div></div></div></div>
-    <div class="card"><div class="pic"><span class="tag">POPULAR</span><img src="https://unsplash.com" alt="Full Chicken Only"></div><div class="info"><div><div class="title">Full Chicken Only</div><div class="desc">Whole chicken grilled over open flames (Mild/Lemon/Hot).</div></div><div class="foot"><span class="price">R156.00</span><div class="qty"><button onclick="add('Full Chicken Only',156,-1,'q2')">−</button><span id="q2">0</span><button class="plus" onclick="add('Full Chicken Only',156,1,'q2')">+</button></div></div></div></div>
-    <div class="card"><div class="pic"><span class="tag">BEST VALUE</span><img src="https://unsplash.com" alt="Half Chicken + Chips"></div><div class="info"><div><div class="title">Half Chicken + Chips</div><div class="desc">1/2 flame-grilled chicken + crispy fried chips.</div></div><div class="foot"><span class="price">R91.00</span><div class="qty"><button onclick="add('Half Chicken + Chips',91,-1,'q3')">−</button><span id="q3">0</span><button class="plus" onclick="add('Half Chicken + Chips',91,1,'q3')">+</button></div></div></div></div>
-    <div class="card"><div class="pic"><img src="https://unsplash.com" alt="Half Chicken Only"></div><div class="info"><div><div class="title">Half Chicken Only</div><div class="desc">1/2 chicken basted in Ntuzuma spice blend.</div></div><div class="foot"><span class="price">R78.00</span><div class="qty"><button onclick="add('Half Chicken Only',78,-1,'q4')">−</button><span id="q4">0</span><button class="plus" onclick="add('Half Chicken Only',78,1,'q4')">+</button></div></div></div></div>
-    <div class="card"><div class="pic"><span class="tag">QUICK BITE</span><img src="https://unsplash.com" alt="1/4 Flame-Grilled Chicken"></div><div class="info"><div><div class="title">1/4 Flame-Grilled Chicken</div><div class="desc">Quarter piece grilled fresh to order.</div></div><div class="foot"><span class="price">R39.00</span><div class="qty"><button onclick="add('1/4 Flame-Grilled Chicken',39,-1,'q5')">−</button><span id="q5">0</span><button class="plus" onclick="add('1/4 Flame-Grilled Chicken',39,1,'q5')">+</button></div></div></div></div>
-    <div class="card"><div class="pic"><span class="tag">SPICY</span><img src="https://unsplash.com" alt="Flame-Grilled Wings"></div><div class="info"><div><div class="title">Flame-Grilled Wings (6 Pc)</div><div class="desc">6 smoky wings in BBQ or peri-peri sauce.</div></div><div class="foot"><span class="price">R45.00</span><div class="qty"><button onclick="add('Flame-Grilled Wings (6 Pc)',45,-1,'q6')">−</button><span id="q6">0</span><button class="plus" onclick="add('Flame-Grilled Wings (6 Pc)',45,1,'q6')">+</button></div></div></div></div>
-    <div class="card"><div class="pic"><img src="https://unsplash.com" alt="Large Fried Chips"></div><div class="info"><div><div class="title">Large Fried Chips</div><div class="desc">Hot crispy slap chips with spiced salt.</div></div><div class="foot"><span class="price">R26.00</span><div class="qty"><button onclick="add('Large Fried Chips',26,-1,'q7')">−</button><span id="q7">0</span><button class="plus" onclick="add('Large Fried Chips',26,1,'q7')">+</button></div></div></div></div>
-    <div class="card"><div class="pic"><img src="https://unsplash.com" alt="Small Fried Chips"></div><div class="info"><div><div class="title">Small Fried Chips</div><div class="desc">Crispy golden chips side portion.</div></div><div class="foot"><span class="price">R19.50</span><div class="qty"><button onclick="add('Small Fried Chips',19.5,-1,'q8')">−</button><span id="q8">0</span><button class="plus" onclick="add('Small Fried Chips',19.5,1,'q8')">+</button></div></div></div></div>
+<div class="bar"><a href="tel:0632764135">📞 063 276 4135</a><a href="#order">💬 Order Now</a><a href="#shops">📍 3 Branches</a></div>
+<h3 style="margin-bottom:10px">Flame-Grilled Menu <small style="color:#71717a;font-weight:400">(Tap + to add)</small></h3>
+<div class="grid" id="grid"></div>
+<div class="box" id="order">
+<h3>🛒 WhatsApp Order (<span id="cnt">0</span> items)</h3>
+<label>1. Select Ntuzuma Branch *</label>
+<select id="br" onchange="upd()"><option value="27780194464|Ntuzuma A (10 Mpisi Rd)">Ntuzuma A — 10 Mpisi Rd (Near Thobile Primary)</option><option value="27780194464|Khangela St (191 Khangela)">Khangela Branch — 191 Khangela St (Near Phikiswayo)</option><option value="27632764135|Bobo Road (75 Bobo Rd)">Bobo Road Branch — 75 Bobo Rd, Ntuzuma</option></select>
+<label>2. Pickup or Delivery *</label>
+<select id="md" onchange="upd()"><option value="Store Collection">Store Collection (Skip the Queue)</option><option value="Local Ntuzuma Delivery">Local Ntuzuma Delivery</option></select>
+<label>3. Your Name *</label><input id="cn" placeholder="e.g. Sipho Mkhize" oninput="upd()">
+<label>4. Flavour / Delivery Notes</label><input id="nt" placeholder="e.g. Hot spice, or Ntuzuma C address" oninput="upd()">
+<div class="sum" id="sum">Tap + on any meal above to build your WhatsApp order.</div>
+<button type="button" class="wa" onclick="wa()">💬 Send Order via WhatsApp</button>
+</div>
+<div id="shops"><div class="loc"><b>1. Ntuzuma A:</b> 10 Mpisi Rd (Next to Thobile Primary) • <a href="tel:0632764135">063 276 4135</a></div><div class="loc"><b>2. Khangela St:</b> 191 Khangela St (Near Phikiswayo) • <a href="tel:0780194464">078 019 4464</a></div><div class="loc"><b>3. Bobo Rd:</b> 75 Bobo Rd, Ntuzuma • <a href="tel:0632764135">063 276 4135</a></div></div>
+</div>
+<div class="dock"><div><small id="dcnt" style="color:#a1a1aa">0 items</small><br><b id="dtot" style="color:#f59e0b;font-size:17px">R0.00</b></div><button type="button" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Checkout ↓</button></div>
+<script>
+const M=[
+["Full Chicken + Large Chips",169,"FAMILY FAV","https://pexels.com"],
+["Full Flame-Grilled Chicken",156,"POPULAR","https://pexels.com"],
+["Half Chicken + Chips",91,"BEST VALUE","https://pexels.com"],
+["Half Chicken Only",78,"","https://pexels.com"],
+["1/4 Flame-Grilled Chicken",39,"QUICK BITE","https://pexels.com"],
+["Flame-Grilled Wings (6 Pc)",45,"SPICY","https://pexels.com"],
+["Large Fried Chips",26,"","https://pexels.com"],
+["Small Fried Chips",19.5,"","https://pexels.com"],
+["Fresh Buns (2) or Rice",15,"SIDE","https://pexels.com"],
+["Ice-Cold Coke (2L)",28,"DRINK","https://pexels.com"]
+];
+const Q=M.map(()=>0);
+document.getElementById("grid").innerHTML=M.map((m,i)=>`<div class="card"><div class="pic">${m[2]?`<span class="tag">${m[2]}</span>`:""}<img src="${m[3]}" alt="${m[0]}"></div><div class="info"><div class="title">${m[0]}</div><div class="foot"><span class="price">R${m[1].toFixed(2)}</span><div class="qty"><button type="button" onclick="add(${i},-1)">−</button><span id="q${i}">0</span><button type="button" class="p" onclick="add(${i},1)">+</button></div></div></div></div>`).join("");
+function add(i,d){Q[i]=Math.max(0,Q[i]+d);document.getElementById("q"+i).textContent=Q[i];upd()}
+function upd(){let t=0,n=0,l=[];M.forEach((m,i)=>{if(Q[i]){t+=Q[i]*m[1];n+=Q[i];l.push(`• ${Q[i]}x ${m[0]} — R${(Q[i]*m[1]).toFixed(2)}`)}});document.getElementById("cnt").textContent=n;document.getElementById("dcnt").textContent=n+" items";document.getElementById("dtot").textContent="R"+t.toFixed(2);const s=document.getElementById("sum");if(!n){s.innerHTML="Tap + on any meal above to build your WhatsApp order.";return}const b=document.getElementById("br").value.split("|")[1],md=document.getElementById("md").value,u=document.getElementById("cn").value||"Customer",o=document.getElementById("nt").value;s.innerHTML=`<b>🔥 PRO'S CHICKEN ORDER</b><br><b>Branch:</b> ${b}<br><b>Type:</b> ${md}<br><b>Name:</b> ${u}<br>${l.join("<br>")}<br>${o?`<b>Notes:</b> ${o}<br>`:""}<b style="color:#d92b1c">TOTAL: R${t.toFixed(2)}</b>`}
+function wa(){let t=0,n=0,l=[];M.forEach((m,i)=>{if(Q[i]){t+=Q[i]*m[1];n+=Q[i];l.push(`• ${Q[i]}x ${m[0]} — R${(Q[i]*m[1]).toFixed(2)}`)}});if(!n){alert("Tap + on a meal first!");return}const p=document.getElementById("br").value.split("|"),md=document.getElementById("md").value,u=document.getElementById("cn").value||"Customer",o=document.getElementById("nt").value;const txt=`🔥 *NEW ORDER — PRO'S CHICKEN*\n📍 *Branch:* ${p[1]}\n🛍️ *Type:* ${md}\n👤 *Name:* ${u}\n\n*ITEMS:*\n${l.join("\n")}\n\n💰 *TOTAL: R${t.toFixed(2)}*${o?`\n📝 *Notes:* ${o}`:""}`;window.location.href="https://wa.me/"+p[0]+"?text="+encodeURIComponent(txt)}
+</script>
+</body>
+</html>
