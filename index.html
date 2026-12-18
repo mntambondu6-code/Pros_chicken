@@ -20,7 +20,7 @@
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 110px;
+      padding-bottom: 130px;
     }
     header {
       background: linear-gradient(135deg, var(--red), var(--red-dark));
@@ -224,18 +224,18 @@
   <script>
     const PHONE = "27780194464";
     const M = [
-      ["Full Chicken With Side", 130, "COMBO", "images/half-chicken.jpg"],
-      ["Half Chicken With Side", 70, "COMBO", "images/half-chicken.jpg"],
-      ["Full Chicken", 120, "POPULAR", "images/half-chicken.jpg"],
-      ["Half Chicken", 60, "POPULAR", "images/half-chicken.jpg"],
-      ["1/4 Chicken", 30, "", "images/half-chicken.jpg"],
-      ["Flame-Grilled Wings", 0, "NEW", "images/wings.jpg"],
-      ["Small Fried Chips", 15, "", "images/chips-sides.jpg"],
-      ["Large Fried Chips", 20, "POPULAR", "images/chips-sides.jpg"],
-      ["Pap & Chakalaka", 20, "SIDE", "images/chips-sides.jpg"],
-      ["Rice & Shatini", 20, "SIDE", "images/chips-sides.jpg"],
-      ["Pap", 10, "SIDE", "images/chips-sides.jpg"],
-      ["Rice", 10, "SIDE", "images/chips-sides.jpg"]
+      ["Full Chicken With Side", 130, "COMBO", "Full-chicken-with-a-side.jpg"],
+      ["Half Chicken With Side", 70, "COMBO", "a-half-chicken.webp"],
+      ["Full Chicken", 120, "POPULAR", "whole-full-chicken.jpg"],
+      ["Half Chicken", 60, "POPULAR", "a-half-chicken.webp"],
+      ["1/4 Chicken", 30, "", "quarter-chicken.jpg"],
+      ["Flame-Grilled Wings", 0, "NEW", "wings.jpg"],
+      ["Small Fried Chips", 15, "", "Full-chicken-with-a-side.jpg"],
+      ["Large Fried Chips", 20, "POPULAR", "Full-chicken-with-a-side.jpg"],
+      ["Pap & Chakalaka", 20, "SIDE", "Pap-and-chakalaka.jpg"],
+      ["Rice & Shatini", 20, "SIDE", "rice-and-shatini.jpg"],
+      ["Pap", 10, "SIDE", "Pap-and-chakalaka.jpg"],
+      ["Rice", 10, "SIDE", "rice-and-shatini.jpg"]
     ];
     const Q = M.map(() => 0);
 
@@ -243,7 +243,7 @@
       <div class="card">
         <div class="card-img-wrap">
           ${badge ? `<span class="badge">${badge}</span>` : ""}
-          <img class="card-img" src="${img}" alt="${name}" loading="lazy" />
+          <img class="card-img" src="${img}" alt="${name}" loading="lazy" onerror="this.style.display='none'" />
         </div>
         <div class="card-body">
           <div class="card-title">${name}</div>
