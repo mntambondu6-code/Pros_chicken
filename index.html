@@ -46,22 +46,23 @@ label{display:block;font-size:12px;font-weight:700;margin:9px 0 4px}select,input
 <div class="dock"><div><small id="dcnt" style="color:#a1a1aa">0 items</small><br><b id="dtot" style="color:#f59e0b;font-size:17px">R0.00</b></div><button type="button" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Checkout ↓</button></div>
 <script>
 const M=[
-["Full Chicken + Large Chips",169,"FAMILY FAV","https://pexels.com"],
-["Full Flame-Grilled Chicken",156,"POPULAR","https://pexels.com"],
-["Half Chicken + Chips",91,"BEST VALUE","https://pexels.com"],
-["Half Chicken Only",78,"","https://pexels.com"],
-["1/4 Flame-Grilled Chicken",39,"QUICK BITE","https://pexels.com"],
-["Flame-Grilled Wings (6 Pc)",45,"SPICY","https://pexels.com"],
-["Large Fried Chips",26,"","https://pexels.com"],
-["Small Fried Chips",19.5,"","https://pexels.com"],
-["Fresh Buns (2) or Rice",15,"SIDE","https://pexels.com"],
-["Ice-Cold Coke (2L)",28,"DRINK","https://pexels.com"]
+["Full Chicken + Large Chips",169,"FAMILY FAV","linear-gradient(135deg,#991b1b,#ea580c)","🍗🍟"],
+["Full Flame-Grilled Chicken",156,"POPULAR","linear-gradient(135deg,#b45309,#f59e0b)","🍗"],
+["Half Chicken + Chips",91,"BEST VALUE","linear-gradient(135deg,#c2410c,#fb923c)","🍖🍟"],
+["Half Chicken Only",78,"","linear-gradient(135deg,#9a3412,#ea580c)","🍖"],
+["1/4 Flame-Grilled Chicken",39,"QUICK BITE","linear-gradient(135deg,#d97706,#fbbf24)","🍗"],
+["Flame-Grilled Wings (6 Pc)",45,"SPICY","linear-gradient(135deg,#b91c1c,#f97316)","🔥🍗"],
+["Large Fried Chips",26,"","linear-gradient(135deg,#ca8a04,#facc15)","🍟"],
+["Small Fried Chips",19.5,"","linear-gradient(135deg,#eab308,#fde047)","🍟"],
+["Fresh Buns (2) or Rice",15,"SIDE","linear-gradient(135deg,#d97706,#fdba74)","🥖🍚"],
+["Ice-Cold Coke (2L)",28,"DRINK","linear-gradient(135deg,#27272a,#52525b)","🥤"]
 ];
 const Q=M.map(()=>0);
-document.getElementById("grid").innerHTML=M.map((m,i)=>`<div class="card"><div class="pic">${m[2]?`<span class="tag">${m[2]}</span>`:""}<img src="${m[3]}" alt="${m[0]}"></div><div class="info"><div class="title">${m[0]}</div><div class="foot"><span class="price">R${m[1].toFixed(2)}</span><div class="qty"><button type="button" onclick="add(${i},-1)">−</button><span id="q${i}">0</span><button type="button" class="p" onclick="add(${i},1)">+</button></div></div></div></div>`).join("");
+document.getElementById("grid").innerHTML=M.map((m,i)=>`<div class="card"><div class="pic" style="background:${m[3]};display:flex;align-items:center;justify-content:center;font-size:46px">${m[2]?`<span class="tag">${m[2]}</span>`:""}${m[4]}</div><div class="info"><div class="title">${m[0]}</div><div class="foot"><span class="price">R${m[1].toFixed(2)}</span><div class="qty"><button type="button" onclick="add(${i},-1)">−</button><span id="q${i}">0</span><button type="button" class="p" onclick="add(${i},1)">+</button></div></div></div></div>`).join("");
+
 function add(i,d){Q[i]=Math.max(0,Q[i]+d);document.getElementById("q"+i).textContent=Q[i];upd()}
 function upd(){let t=0,n=0,l=[];M.forEach((m,i)=>{if(Q[i]){t+=Q[i]*m[1];n+=Q[i];l.push(`• ${Q[i]}x ${m[0]} — R${(Q[i]*m[1]).toFixed(2)}`)}});document.getElementById("cnt").textContent=n;document.getElementById("dcnt").textContent=n+" items";document.getElementById("dtot").textContent="R"+t.toFixed(2);const s=document.getElementById("sum");if(!n){s.innerHTML="Tap + on any meal above to build your WhatsApp order.";return}const b=document.getElementById("br").value.split("|")[1],md=document.getElementById("md").value,u=document.getElementById("cn").value||"Customer",o=document.getElementById("nt").value;s.innerHTML=`<b>🔥 PRO'S CHICKEN ORDER</b><br><b>Branch:</b> ${b}<br><b>Type:</b> ${md}<br><b>Name:</b> ${u}<br>${l.join("<br>")}<br>${o?`<b>Notes:</b> ${o}<br>`:""}<b style="color:#d92b1c">TOTAL: R${t.toFixed(2)}</b>`}
-function wa(){let t=0,n=0,l=[];M.forEach((m,i)=>{if(Q[i]){t+=Q[i]*m[1];n+=Q[i];l.push(`• ${Q[i]}x ${m[0]} — R${(Q[i]*m[1]).toFixed(2)}`)}});if(!n){alert("Tap + on a meal first!");return}const p=document.getElementById("br").value.split("|"),md=document.getElementById("md").value,u=document.getElementById("cn").value||"Customer",o=document.getElementById("nt").value;const txt=`🔥 *NEW ORDER — PRO'S CHICKEN*\n📍 *Branch:* ${p[1]}\n🛍️ *Type:* ${md}\n👤 *Name:* ${u}\n\n*ITEMS:*\n${l.join("\n")}\n\n💰 *TOTAL: R${t.toFixed(2)}*${o?`\n📝 *Notes:* ${o}`:""}`;window.location.href="https://wa.me/"+p[0]+"?text="+encodeURIComponent(txt)}
+function wa(){let t=0,n=0,l=[];M.forEach((m,i)=>{if(Q[i]){t+=Q[i]*m[1];n+=Q[i];l.push(`• ${Q[i]}x ${m[0]} — R${(Q[i]*m[1]).toFixed(2)}`)}});if(!n){alert("Tap + on a meal first!");return}const p=document.getElementById("br").value.split("|"),md=document.getElementById("md").value,u=document.getElementById("cn").value||"Customer",o=document.getElementById("nt").value;const txt=`🔥 *NEW ORDER — PRO'S CHICKEN*\n📍 *Branch:* ${p[1]}\n🛍️ *Type:* ${md}\n👤 *Name:* ${u}\n\n*ITEMS:*\n${l.join("\n")}\n\n💰 *TOTAL: R${t.toFixed(2)}*${o?`\n📝 *Notes:* ${o}`:""}`;window.location.href="https://wa.me"+p[0]+"?text="+encodeURIComponent(txt)}
 </script>
 </body>
 </html>
